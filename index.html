@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex JobShots - Premium AI Headshots</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--black:#000;--charcoal:#0F0F0F;--accent:#00FF94;--gold:#FFD700}
+body{font-family:'DM Sans',sans-serif;background:var(--black);color:#fff;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;opacity:.03;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");z-index:9999}
+.container{max-width:1400px;margin:0 auto;padding:0 3rem}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(180deg,#000,#0A0A0A)}
+.hero::before{content:'';position:absolute;width:1200px;height:1200px;background:radial-gradient(circle,rgba(0,255,148,.08) 0%,transparent 70%);top:-600px;right:-400px;animation:float 30s ease-in-out infinite;filter:blur(100px)}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(50px,-50px) scale(1.1)}66%{transform:translate(-30px,30px) scale(.9)}}
+.hero-content{position:relative;z-index:10;text-align:center;padding:8rem 0;animation:fadeIn 1.2s cubic-bezier(.16,1,.3,1)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:translateY(0)}}
+.hero-label{display:inline-block;padding:.75rem 1.5rem;background:rgba(0,255,148,.08);border:1px solid rgba(0,255,148,.2);border-radius:100px;font-size:.875rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:3rem;backdrop-filter:blur(10px)}
+h1{font-family:'Sora',sans-serif;font-size:7rem;font-weight:900;line-height:.95;letter-spacing:-.06em;margin-bottom:2rem;background:linear-gradient(180deg,#FFF 0%,#999 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.gradient-text{background:linear-gradient(135deg,var(--accent) 0%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;position:relative;display:inline-block}
+.gradient-text::after{content:'';position:absolute;bottom:-10px;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--accent),var(--gold));opacity:.3}
+.hero-subtitle{font-size:1.5rem;color:rgba(255,255,255,.7);max-width:700px;margin:0 auto 4rem;font-weight:400;line-height:1.6}
+.price-box{display:inline-flex;flex-direction:column;align-items:center;padding:3rem 5rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:32px;backdrop-filter:blur(20px);margin-bottom:4rem;position:relative;overflow:hidden}
+.price-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.price-tag{font-size:.875rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.price-value{font-family:'Sora',sans-serif;font-size:8rem;font-weight:900;line-height:1;letter-spacing:-.05em;margin-bottom:2rem}
+.features{display:flex;gap:3rem;margin-top:2rem}
+.feature{display:flex;align-items:center;gap:.75rem;font-size:.95rem;color:rgba(255,255,255,.8)}
+.dot{width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 20px var(--accent)}
+.cta-group{display:flex;flex-direction:column;align-items:center;gap:1.5rem}
+.btn{padding:1.75rem 4rem;border-radius:12px;font-size:1.125rem;font-weight:700;cursor:pointer;transition:all .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden;border:none;font-family:'DM Sans',sans-serif}
+.btn-primary{background:var(--accent);color:var(--black);box-shadow:0 0 60px rgba(0,255,148,.3)}
+.btn-primary::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transition:left .6s}
+.btn-primary:hover{transform:translateY(-4px);box-shadow:0 20px 80px rgba(0,255,148,.5)}
+.btn-primary:hover::before{left:100%}
+.btn-secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2)}
+.btn-secondary:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.4);transform:translateY(-2px)}
+.divider{color:rgba(255,255,255,.3);font-size:.875rem}
+.stats{padding:6rem 0;background:var(--charcoal);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4rem}
+.stat{text-align:center;padding:2rem;border-radius:20px;transition:all .4s;cursor:pointer}
+.stat:hover{background:rgba(255,255,255,.02);transform:translateY(-5px)}
+.stat-value{font-family:'Sora',sans-serif;font-size:5rem;font-weight:900;line-height:1;margin-bottom:1rem;background:linear-gradient(135deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:1rem;color:rgba(255,255,255,.6);font-weight:500;letter-spacing:.05em}
+.comparison{padding:10rem 0;background:var(--black)}
+.section-header{text-align:center;margin-bottom:7rem}
+.section-eyebrow{display:inline-block;font-size:.875rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:2rem;padding:.5rem 1.5rem;background:rgba(0,255,148,.05);border-radius:100px}
+.section-title{font-family:'Sora',sans-serif;font-size:5rem;font-weight:900;line-height:1.1;letter-spacing:-.04em;margin-bottom:2rem}
+.section-subtitle{font-size:1.375rem;color:rgba(255,255,255,.6);max-width:700px;margin:0 auto}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;max-width:1300px;margin:0 auto}
+.compare-card{background:var(--charcoal);padding:4rem 3.5rem;border-radius:32px;border:1px solid rgba(255,255,255,.05);position:relative;transition:all .5s cubic-bezier(.16,1,.3,1)}
+.compare-card:hover{transform:translateY(-10px);border-color:rgba(255,255,255,.1)}
+.negative{border-top:3px solid #FF3B3B}
+.positive{border-top:3px solid var(--accent);background:linear-gradient(135deg,var(--charcoal),rgba(0,255,148,.02))}
+.badge{position:absolute;top:-12px;right:2rem;padding:.5rem 1.5rem;background:var(--accent);color:var(--black);border-radius:100px;font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 4px 20px rgba(0,255,148,.4)}
+.card-top{display:flex;align-items:center;gap:1.5rem;margin-bottom:3rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.05)}
+.card-icon{font-size:2.5rem}
+.card-title{font-family:'Sora',sans-serif;font-size:2rem;font-weight:700}
+.card-list{list-style:none}
+.card-list li{padding:1.75rem 0;border-bottom:1px solid rgba(255,255,255,.03);display:flex;align-items:center;gap:1.5rem;font-size:1.125rem;color:rgba(255,255,255,.8)}
+.card-list li:last-child{border-bottom:none}
+.list-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.negative .list-icon{background:rgba(255,59,59,.1)}
+.positive .list-icon{background:rgba(0,255,148,.1)}
+.num{font-family:'Sora',sans-serif;font-weight:800;font-size:1.5rem;color:#fff}
+.process{padding:10rem 0;background:var(--charcoal)}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5rem;max-width:1300px;margin:5rem auto 0}
+.step{text-align:center;position:relative}
+.step::after{content:'';position:absolute;top:70px;right:-2.5rem;width:50px;height:2px;background:linear-gradient(90deg,var(--accent),transparent)}
+.step:last-child::after{display:none}
+.step-icon{width:140px;height:140px;margin:0 auto 3rem;background:linear-gradient(135deg,var(--accent),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 20px 60px rgba(0,255,148,.3);transition:all .5s}
+.step-icon::before{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(0,255,148,.2);animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:1}100%{transform:scale(1.2);opacity:0}}
+.step-icon:hover{transform:translateY(-10px) scale(1.05);box-shadow:0 30px 80px rgba(0,255,148,.5)}
+.step-num{font-family:'Sora',sans-serif;font-size:4rem;font-weight:900;color:var(--black)}
+.step-title{font-family:'Sora',sans-serif;font-size:2rem;font-weight:700;margin-bottom:1rem}
+.step-text{font-size:1.125rem;color:rgba(255,255,255,.6);line-height:1.7}
+.testimonials{padding:10rem 0;background:var(--black)}
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:6rem}
+.testimonial{background:var(--charcoal);padding:3rem 2.5rem;border-radius:24px;border:1px solid rgba(255,255,255,.05);position:relative;transition:all .5s cubic-bezier(.16,1,.3,1)}
+.testimonial::before{content:'"';position:absolute;top:2rem;right:2rem;font-size:6rem;color:rgba(255,255,255,.02);font-family:Georgia,serif;line-height:1}
+.testimonial:hover{transform:translateY(-8px);border-color:rgba(0,255,148,.2);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.t-header{display:flex;align-items:center;gap:1.25rem;margin-bottom:2rem}
+.avatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.375rem;color:var(--black)}
+.t-name{font-weight:700;font-size:1.125rem;margin-bottom:.25rem}
+.t-role{font-size:.95rem;color:rgba(255,255,255,.5)}
+.rating{color:var(--gold);font-size:1.25rem;margin-bottom:1.5rem}
+.t-text{font-size:1.05rem;line-height:1.7;color:rgba(255,255,255,.8);margin-bottom:2rem;position:relative;z-index:1}
+.verified{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--accent);font-weight:700}
+.check{width:20px;height:20px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--black);font-size:.75rem;font-weight:900}
+.final-cta{padding:12rem 0;background:linear-gradient(180deg,var(--black),var(--charcoal));position:relative;overflow:hidden}
+.final-cta::before{content:'';position:absolute;width:1000px;height:1000px;background:radial-gradient(circle,rgba(0,255,148,.1),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);filter:blur(150px)}
+.final-content{position:relative;z-index:10;text-align:center}
+.final-cta h2{font-family:'Sora',sans-serif;font-size:5.5rem;font-weight:900;line-height:1;letter-spacing:-.05em;margin-bottom:2rem}
+.final-subtitle{font-size:1.75rem;color:rgba(255,255,255,.7);margin-bottom:5rem}
+.cta-box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:40px;padding:6rem 5rem;max-width:900px;margin:0 auto;backdrop-filter:blur(20px)}
+.cta-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.cta-headline{font-family:'Sora',sans-serif;font-size:2.25rem;font-weight:700;margin-bottom:1rem}
+.ig-badge{display:inline-block;padding:1rem 3rem;background:rgba(255,255,255,.05);border-radius:100px;margin:3rem 0;font-size:1.5rem;font-weight:700}
+footer{background:var(--black);padding:4rem 0;text-align:center;border-top:1px solid rgba(255,255,255,.05)}
+footer p{color:rgba(255,255,255,.4);font-size:.95rem}
+.reveal{opacity:0;transform:translateY(60px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+.reveal.active{opacity:1;transform:translateY(0)}
+@media (max-width:768px){
+h1{font-size:4rem}
+.price-value{font-size:5rem}
+.features{flex-direction:column;gap:1rem}
+.stats-grid,.compare-grid,.process-grid,.testimonial-grid{grid-template-columns:1fr;gap:2rem}
+.step::after{display:none}
+.section-title{font-size:3rem}
+.final-cta h2{font-size:3.5rem}
+.btn{width:100%;max-width:400px}
+}
+</style>
+</head>
+<body>
+<section class="hero">
+<div class="container">
+<div class="hero-content">
+<div class="hero-label">Premium AI Headshots</div>
+<h1>Land Your<br><span class="gradient-text">Dream Job</span></h1>
+<p class="hero-subtitle">Transform your career with a professional headshot that commands attention and gets you 10X more interviews</p>
+<div class="price-box">
+<div class="price-tag">One-Time Investment</div>
+<div class="price-value">$10</div>
+<div class="features">
+<div class="feature"><span class="dot"></span>Studio Quality</div>
+<div class="feature"><span class="dot"></span>10-Min Delivery</div>
+<div class="feature"><span class="dot"></span>No Studio Required</div>
+</div>
+</div>
+<div class="cta-group">
+<button class="btn btn-primary" onclick="window.open('https://wa.me/994503979133?text=Hi%20Alex!%20I%20want%20a%20professional%20AI%20headshot%20for%20%2410','_blank')">Order via WhatsApp - Instant Response</button>
+<div class="divider">or</div>
+<button class="btn btn-secondary" onclick="window.open('https://instagram.com/alex.jobshots','_blank')">Send DM on Instagram to Order</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="stats">
+<div class="container">
+<div class="stats-grid">
+<div class="stat reveal"><div class="stat-value">500+</div><div class="stat-label">Professionals Served</div></div>
+<div class="stat reveal"><div class="stat-value">10X</div><div class="stat-label">More Callbacks</div></div>
+<div class="stat reveal"><div class="stat-value">10min</div><div class="stat-label">Average Delivery</div></div>
+<div class="stat reveal"><div class="stat-value">4.9★</div><div class="stat-label">Customer Rating</div></div>
+</div>
+</div>
+</section>
+
+<section class="comparison">
+<div class="container">
+<div class="section-header reveal">
+<div class="section-eyebrow">The Difference</div>
+<h2 class="section-title">10X Your Response Rate</h2>
+<p class="section-subtitle">See the dramatic impact a professional headshot has on your job search success</p>
+</div>
+<div class="compare-grid">
+<div class="compare-card negative reveal">
+<div class="card-top"><div class="card-icon">❌</div><div class="card-title">Without Professional Photo</div></div>
+<ul class="card-list">
+<li><span class="list-icon">·</span><span><span class="num">100</span> applications sent</span></li>
+<li><span class="list-icon">·</span><span><span class="num">2-3</span> responses</span></li>
+<li><span class="list-icon">·</span><span><span class="num">Weeks</span> of waiting</span></li>
+<li><span class="list-icon">·</span><span>Unprofessional first impression</span></li>
+</ul>
+</div>
+<div class="compare-card positive reveal">
+<div class="badge">Recommended</div>
+<div class="card-top"><div class="card-icon">✓</div><div class="card-title">With AI Headshot</div></div>
+<ul class="card-list">
+<li><span class="list-icon">✓</span><span><span class="num">100</span> applications sent</span></li>
+<li><span class="list-icon">✓</span><span><span class="num">25-30</span> responses</span></li>
+<li><span class="list-icon">✓</span><span><span class="num">Multiple</span> job offers</span></li>
+<li><span class="list-icon">✓</span><span>Professional credibility</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="process">
+<div class="container">
+<div class="section-header reveal">
+<div class="section-eyebrow">How It Works</div>
+<h2 class="section-title">Three Simple Steps</h2>
+<p class="section-subtitle">Professional quality in minutes, not hours</p>
+</div>
+<div class="process-grid">
+<div class="step reveal"><div class="step-icon"><div class="step-num">1</div></div><h3 class="step-title">Contact Us</h3><p class="step-text">Send "JOB" via WhatsApp or DM us on Instagram</p></div>
+<div class="step reveal"><div class="step-icon"><div class="step-num">2</div></div><h3 class="step-title">Send Photo</h3><p class="step-text">Upload any clear selfie or existing photo</p></div>
+<div class="step reveal"><div class="step-icon"><div class="step-num">3</div></div><h3 class="step-title">Get Result</h3><p class="step-text">Receive professional headshot in 10 minutes</p></div>
+</div>
+</div>
+</section>
+
+<section class="testimonials">
+<div class="container">
+<div class="section-header reveal">
+<div class="section-eyebrow">Success Stories</div>
+<h2 class="section-title">Trusted by 500+ Professionals</h2>
+</div>
+<div class="testimonial-grid">
+<div class="testimonial reveal"><div class="t-header"><div class="avatar">SM</div><div><div class="t-name">Sarah Miller</div><div class="t-role">Software Engineer</div></div></div><div class="rating">★★★★★</div><p class="t-text">honestly didn't think a photo would make that much difference but wow... updated my LinkedIn on Monday and by Friday I had 5 companies reaching out</p><div class="verified"><span class="check">✓</span>Verified Purchase</div></div>
+
+<div class="testimonial reveal"><div class="t-header"><div class="avatar">JK</div><div><div class="t-name">James Kim</div><div class="t-role">Marketing Manager</div></div></div><div class="rating">★★★★★</div><p class="t-text">I was applying for literally 3 months straight with barely any responses. Changed my headshot and within 2 weeks got 3 offers</p><div class="verified"><span class="check">✓</span>Verified Purchase</div></div>
+
+<div class="testimonial reveal"><div class="t-header"><div class="avatar">AD</div><div><div class="t-name">Alex Davidson</div><div class="t-role">Project Manager</div></div></div><div class="rating">★★★★★</div><p class="t-text">My friend thought I paid $300 for a studio shoot lmao. Recruiters definitely can't tell it's AI. Worth every penny</p><div class="verified"><span class="check">✓</span>Verified Purchase</div></div>
+
+<div class="testimonial reveal"><div class="t-header"><div class="avatar">MR</div><div><div class="t-name">Maria Rodriguez</div><div class="t-role">Data Analyst</div></div></div><div class="rating">★★★★★</div><p class="t-text">was super skeptical at first ngl but my career coach told me my old photo was hurting my chances. The difference was insane</p><div class="verified"><span class="check">✓</span>Verified Purchase</div></div>
+
+<div class="testimonial reveal"><div class="t-header"><div class="avatar">TC</div><div><div class="t-name">Tom Chen</div><div class="t-role">UX Designer</div></div></div><div class="rating">★★★★★</div><p class="t-text">Best $10 I ever spent on my career. Took 8 minutes to get my photo back and it looks better than my friend's $400 studio shoot</p><div class="verified"><span class="check">✓</span>Verified Purchase</div></div>
+
+<div class="testimonial reveal"><div class="t-header"><div class="avatar">LP</div><div><div class="t-name">Lisa Park</div><div class="t-role">Product Manager</div></div></div><div class="rating">★★★★★</div><p class="t-text">I'm recommending this to everyone I know who's job hunting. The turnaround time is crazy fast and quality is genuinely better than expected</p><div class="verified"><span class="check">✓</span>Verified Purchase</div></div>
+
+<div class="testimonial reveal"><div class="t-header"><div class="avatar">DW</div><div><div class="t-name">David Wilson</div><div class="t-role">Sales Executive</div></div></div><div class="rating">★★★★★</div><p class="t-text">My LinkedIn profile views went from like 20/week to 200+/week after updating my photo. Recruiters are actually messaging ME now</p><div class="verified"><span class="check">✓</span>Verified Purchase</div></div>
+
+<div class="testimonial reveal"><div class="t-header"><div class="avatar">EJ</div><div><div class="t-name">Emily Johnson</div><div class="t-role">Financial Analyst</div></div></div><div class="rating">★★★★★</div><p class="t-text">thought this was gonna be one of those things that sounds too good to be true but it actually delivered. Got it back in literally 10 minutes</p><div class="verified"><span class="check">✓</span>Verified Purchase</div></div>
+
+<div class="testimonial reveal"><div class="t-header"><div class="avatar">RG</div><div><div class="t-name">Ryan Garcia</div><div class="t-role">HR Specialist</div></div></div><div class="rating">★★★★★</div><p class="t-text">As someone who looks at resumes all day, I can tell you first impressions matter A LOT. This service is legit and quality is way better than self-taken photos</p><div class="verified"><span class="check">✓</span>Verified Purchase</div></div>
+</div>
+</div>
+</section>
+
+<section class="final-cta">
+<div class="container">
+<div class="final-content">
+<h2 class="reveal">Ready to Get Hired?</h2>
+<p class="final-subtitle reveal">Join 500+ professionals who transformed their career</p>
+<div class="cta-box reveal">
+<p class="cta-headline">Get Your Professional Headshot Now</p>
+<div class="ig-badge">@alex.jobshots</div>
+<div class="cta-group">
+<button class="btn btn-primary" onclick="window.open('https://wa.me/994503979133?text=Hi%20Alex!%20I%20want%20a%20professional%20AI%20headshot%20for%20%2410','_blank')">Order via WhatsApp - $10</button>
+<div class="divider">or</div>
+<button class="btn btn-secondary" onclick="window.open('https://instagram.com/alex.jobshots','_blank')">Send DM on Instagram to Order</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<p>&copy; 2025 Alex JobShots • Premium AI Headshots for Job Seekers</p>
+</div>
+</footer>
+
+<script>
+const o={threshold:.1,rootMargin:'0px 0px -100px 0px'};
+const ob=new IntersectionObserver((e)=>{e.forEach(t=>{if(t.isIntersecting)t.target.classList.add('active')})},o);
+document.querySelectorAll('.reveal').forEach(e=>ob.observe(e));
+document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('click',function(){this.style.pointerEvents='none';setTimeout(()=>{this.style.pointerEvents='auto'},2000)})});
+</script>
+</body>
+</html>
